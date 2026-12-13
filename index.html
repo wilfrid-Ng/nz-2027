@@ -89,6 +89,7 @@ footer{margin-top:44px;font-size:13px;color:var(--muted);border-top:1px solid va
 .legend .f{border-top:3px dashed #5b6b73}.legend .b{border-color:#b85c00}.legend .d{border-color:#1d8a5b}
 .pin{background:#0f4c5c;color:#fff;border:2px solid #fff;border-radius:14px;font:700 12px/1 "Noto Sans TC",sans-serif;padding:4px 7px;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.35)}
 .pin.s{background:#fff;color:#0f4c5c;border-color:#0f4c5c}
+.mapbtns{display:flex;gap:8px;margin-top:10px}.mapbtns button{font:600 14px "Noto Sans TC",sans-serif;padding:6px 14px;border-radius:18px;border:1px solid var(--lake);background:var(--bg,transparent);color:var(--lake);cursor:pointer}.mapbtns button.on{background:var(--lake);color:#fff}
 .leaflet-div-icon{background:none;border:0}
 .leaflet-popup-content{font:14px/1.6 "Noto Sans TC",sans-serif;margin:10px 14px}
 </style>
@@ -136,6 +137,7 @@ footer{margin-top:44px;font-size:13px;color:var(--muted);border-top:1px solid va
 <section id="map">
   <h2>整趟怎麼走</h2>
   <p>南島飛進飛出，北島開車慢慢往奧克蘭走。點地圖上的標記可以看是哪幾天、待多久；兩指可以放大。</p>
+  <div class="mapbtns"><button type="button" data-v="all">全部</button><button type="button" data-v="s">南島放大</button><button type="button" data-v="n">北島放大</button></div>
   <div id="nzmap" role="img" aria-label="紐西蘭行程路線地圖"></div>
   <div class="legend"><span><i class="f"></i>飛機</span><span><i class="b"></i>巴士一日遊（米佛）</span><span><i class="d"></i>自己開車</span></div>
   <p class="note">線條只是示意方向，實際道路會彎一些；車程以逐日行程寫的為準。</p>
@@ -362,20 +364,29 @@ footer{margin-top:44px;font-size:13px;color:var(--muted);border-top:1px solid va
   line(['rot','hob'],'#1d8a5b').bindTooltip('8/17 開車約 1 小時',{sticky:true});
   line(['hob','ham','akc'],'#1d8a5b').bindTooltip('8/17 開車約 2～2.5 小時',{sticky:true});
   line(['akc','akl'],'#1d8a5b').bindTooltip('8/19 開去機場還車',{sticky:true});
-  function pin(k,txt,pop,small){
-    L.marker(P[k],{icon:L.divIcon({className:'',html:'<span class="pin'+(small?' s':'')+'">'+txt+'</span>',iconSize:null,iconAnchor:[0,10]})}).addTo(map).bindPopup(pop);
+  var detail=L.layerGroup();
+  function pin(k,txt,pop,small,left){
+    var m=L.marker(P[k],{icon:L.divIcon({className:'',html:'<span class="pin'+(small?' s':'')+'" style="display:inline-block;transform:translate('+(left?'-100%':'0')+',-50%)">'+txt+'</span>',iconSize:[0,0],iconAnchor:[0,0]})}).bindPopup(pop);
+    m.addTo(small?detail:map);
+    L.circleMarker(P[k],{radius:4,color:'#fff',weight:2,fillColor:'#0f4c5c',fillOpacity:1}).addTo(small?detail:map);
   }
-  pin('akl','奧克蘭機場','<b>奧克蘭機場</b><br>8/10 11:50 到，當天轉國內線<br>8/19 13:25 跟孩子一起回台灣');
+  pin('akl','奧克蘭機場','<b>奧克蘭機場</b><br>8/10 11:50 到，當天轉國內線<br>8/19 13:25 跟孩子一起回台灣',true,true);
   pin('zqn','① 皇后鎮 4 晚','<b>皇后鎮</b>（8/10～8/13 住 4 晚）<br>市區走路、纜車；8/13 租一天車');
-  pin('msd','米佛峽灣','<b>米佛峽灣</b><br>8/12 巴士＋遊船一日遊，8/13 備用',true);
-  pin('ana','蒂阿瑙','<b>蒂阿瑙</b><br>米佛巴士途中停靠',true);
+  pin('msd','米佛峽灣','<b>米佛峽灣</b><br>8/12 巴士＋遊船一日遊，8/13 備用',true,true);
+  pin('ana','蒂阿瑙','<b>蒂阿瑙</b><br>米佛巴士途中停靠',true,true);
   pin('gle','格倫諾基','<b>格倫諾基</b><br>8/13 湖濱公路兜風，單程約 45 分鐘',true);
   pin('arr','箭鎮','<b>箭鎮</b><br>老街、咖啡，離皇后鎮約 20 分鐘',true);
   pin('rot','② 羅托魯瓦 3 晚','<b>羅托魯瓦</b>（8/14～8/16 住 3 晚）<br>機場取車；地熱、紅木林、斜坡滑車');
   pin('hob','哈比屯','<b>哈比屯</b><br>8/17 上午導覽 2.5 小時',true);
-  pin('ham','漢米爾頓','<b>漢米爾頓</b><br>8/17 中途休息',true);
-  pin('akc','③ 奧克蘭 2 晚','<b>奧克蘭市區</b>（8/17～8/18 住 2 晚）<br>渡輪去 Devonport、伊甸山');
-  map.fitBounds([[-45.5,167.5],[-36.6,176.6]],{padding:[10,10]});
+  pin('ham','漢米爾頓','<b>漢米爾頓</b><br>8/17 中途休息',true,true);
+  pin('akc','③ 奧克蘭 2 晚＋機場','<b>奧克蘭市區</b>（8/17～8/18 住 2 晚）<br>渡輪去 Devonport、伊甸山');
+  var V={all:[[-45.6,167.4],[-36.6,176.7]],s:[[-45.5,167.5],[-44.55,169.0]],n:[[-38.25,174.6],[-36.75,176.4]]};
+  function sync(){if(map.getZoom()>=8){if(!map.hasLayer(detail))detail.addTo(map)}else if(map.hasLayer(detail))map.removeLayer(detail)}
+  map.on('zoomend',sync);
+  var btns=document.querySelectorAll('.mapbtns button');
+  btns.forEach(function(b){b.addEventListener('click',function(){btns.forEach(function(x){x.classList.toggle('on',x===b)});map.fitBounds(V[b.dataset.v],{padding:[24,24]})})});
+  btns[0].classList.add('on');
+  map.fitBounds(V.all,{padding:[10,10]});sync();
 })();
 </script>
 </body>

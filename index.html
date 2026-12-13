@@ -80,6 +80,18 @@ footer{margin-top:44px;font-size:13px;color:var(--muted);border-top:1px solid va
 @media(max-width:480px){.plan li{grid-template-columns:46px 1fr}.dh,.db{padding-left:14px;padding-right:14px}.drow{grid-template-columns:54px 1fr 64px}}
 @media(max-width:600px){table{font-size:14px}}
 </style>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<style>
+#nzmap{height:560px;border-radius:14px;border:1px solid var(--line);margin-top:12px;z-index:0}
+@media(max-width:600px){#nzmap{height:480px}}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin-top:10px;color:var(--muted)}
+.legend i{display:inline-block;width:26px;height:0;vertical-align:middle;margin-right:6px;border-top:4px solid}
+.legend .f{border-top:3px dashed #5b6b73}.legend .b{border-color:#b85c00}.legend .d{border-color:#1d8a5b}
+.pin{background:#0f4c5c;color:#fff;border:2px solid #fff;border-radius:14px;font:700 12px/1 "Noto Sans TC",sans-serif;padding:4px 7px;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.pin.s{background:#fff;color:#0f4c5c;border-color:#0f4c5c}
+.leaflet-div-icon{background:none;border:0}
+.leaflet-popup-content{font:14px/1.6 "Noto Sans TC",sans-serif;margin:10px 14px}
+</style>
 </head>
 <body>
 <header>
@@ -98,7 +110,7 @@ footer{margin-top:44px;font-size:13px;color:var(--muted);border-top:1px solid va
 </header>
 
 <nav aria-label="目錄">
-  <a href="#why">怎麼排的</a><a href="#d0809">8/9</a><a href="#d0810">8/10</a><a href="#d0811">8/11</a><a href="#d0812">8/12</a><a href="#d0813">8/13</a><a href="#d0814">8/14</a><a href="#d0815">8/15</a><a href="#d0816">8/16</a><a href="#d0817">8/17</a><a href="#d0818">8/18</a><a href="#d0819">8/19</a><a href="#plus">加碼版</a><a href="#money">預算</a><a href="#ask">問遊學團</a><a href="#todo">待辦</a><a href="#info">須知</a>
+  <a href="#why">怎麼排的</a><a href="#map">地圖</a><a href="#d0809">8/9</a><a href="#d0810">8/10</a><a href="#d0811">8/11</a><a href="#d0812">8/12</a><a href="#d0813">8/13</a><a href="#d0814">8/14</a><a href="#d0815">8/15</a><a href="#d0816">8/16</a><a href="#d0817">8/17</a><a href="#d0818">8/18</a><a href="#d0819">8/19</a><a href="#plus">加碼版</a><a href="#money">預算</a><a href="#ask">問遊學團</a><a href="#todo">待辦</a><a href="#info">須知</a>
 </nav>
 
 <div class="wrap">
@@ -119,6 +131,14 @@ footer{margin-top:44px;font-size:13px;color:var(--muted);border-top:1px solid va
     <div class="box"><h3>為什麼皇后鎮住四晚</h3>米佛峽灣的公路 6～10 月是雪崩季，風險高就封路，遊船也常因強風停駛。8/12 去不成，8/13 還能再試一次。</div>
     <div class="box"><h3>為什麼沒排蒂卡波（Tekapo）星空</h3>2027 年 8/17 滿月，8/13 前後月光很亮，銀河會淡很多；而且一來一回要自己開約 8.5 小時的山路。真的想去，見下面的「<a href="#plus">加碼版</a>」。</div>
   </div>
+</section>
+
+<section id="map">
+  <h2>整趟怎麼走</h2>
+  <p>南島飛進飛出，北島開車慢慢往奧克蘭走。點地圖上的標記可以看是哪幾天、待多久；兩指可以放大。</p>
+  <div id="nzmap" role="img" aria-label="紐西蘭行程路線地圖"></div>
+  <div class="legend"><span><i class="f"></i>飛機</span><span><i class="b"></i>巴士一日遊（米佛）</span><span><i class="d"></i>自己開車</span></div>
+  <p class="note">線條只是示意方向，實際道路會彎一些；車程以逐日行程寫的為準。</p>
 </section>
 
 <section id="days">
@@ -317,6 +337,46 @@ footer{margin-top:44px;font-size:13px;color:var(--muted);border-top:1px solid va
     cb.addEventListener('change',function(){try{localStorage.setItem('nz27-'+cb.id,cb.checked?'1':'0')}catch(e){}});
   });
 }
+</script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script>
+(function(){
+  if(!window.L) return;
+  var P={
+    akl:[-37.008,174.792], akc:[-36.848,174.763], zqn:[-45.031,168.663], ana:[-45.414,167.718],
+    msd:[-44.671,167.926], gle:[-44.851,168.388], arr:[-44.941,168.834], rot:[-38.137,176.251],
+    hob:[-37.872,175.683], ham:[-37.787,175.279]
+  };
+  var map=L.map('nzmap',{scrollWheelZoom:false,tap:true});
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:17,attribution:'&copy; OpenStreetMap'}).addTo(map);
+  function line(pts,color,dash,w){return L.polyline(pts.map(function(k){return P[k]}),{color:color,weight:w||4,dashArray:dash||null,opacity:.9}).addTo(map)}
+  // flights
+  line(['akl','zqn'],'#5b6b73','8 8',3).bindTooltip('8/10 飛機約 2 小時',{sticky:true});
+  line(['zqn','akl'],'#5b6b73','8 8',3);
+  line(['akl','rot'],'#5b6b73','8 8',3).bindTooltip('8/14 奧克蘭轉機飛羅托魯瓦',{sticky:true});
+  // bus
+  line(['zqn','ana','msd'],'#b85c00',null,5).bindTooltip('8/12 米佛峽灣巴士一日遊（來回）',{sticky:true});
+  // drives
+  line(['zqn','gle'],'#1d8a5b').bindTooltip('8/13 開車約 45 分鐘',{sticky:true});
+  line(['gle','zqn','arr'],'#1d8a5b');
+  line(['rot','hob'],'#1d8a5b').bindTooltip('8/17 開車約 1 小時',{sticky:true});
+  line(['hob','ham','akc'],'#1d8a5b').bindTooltip('8/17 開車約 2～2.5 小時',{sticky:true});
+  line(['akc','akl'],'#1d8a5b').bindTooltip('8/19 開去機場還車',{sticky:true});
+  function pin(k,txt,pop,small){
+    L.marker(P[k],{icon:L.divIcon({className:'',html:'<span class="pin'+(small?' s':'')+'">'+txt+'</span>',iconSize:null,iconAnchor:[0,10]})}).addTo(map).bindPopup(pop);
+  }
+  pin('akl','奧克蘭機場','<b>奧克蘭機場</b><br>8/10 11:50 到，當天轉國內線<br>8/19 13:25 跟孩子一起回台灣');
+  pin('zqn','① 皇后鎮 4 晚','<b>皇后鎮</b>（8/10～8/13 住 4 晚）<br>市區走路、纜車；8/13 租一天車');
+  pin('msd','米佛峽灣','<b>米佛峽灣</b><br>8/12 巴士＋遊船一日遊，8/13 備用',true);
+  pin('ana','蒂阿瑙','<b>蒂阿瑙</b><br>米佛巴士途中停靠',true);
+  pin('gle','格倫諾基','<b>格倫諾基</b><br>8/13 湖濱公路兜風，單程約 45 分鐘',true);
+  pin('arr','箭鎮','<b>箭鎮</b><br>老街、咖啡，離皇后鎮約 20 分鐘',true);
+  pin('rot','② 羅托魯瓦 3 晚','<b>羅托魯瓦</b>（8/14～8/16 住 3 晚）<br>機場取車；地熱、紅木林、斜坡滑車');
+  pin('hob','哈比屯','<b>哈比屯</b><br>8/17 上午導覽 2.5 小時',true);
+  pin('ham','漢米爾頓','<b>漢米爾頓</b><br>8/17 中途休息',true);
+  pin('akc','③ 奧克蘭 2 晚','<b>奧克蘭市區</b>（8/17～8/18 住 2 晚）<br>渡輪去 Devonport、伊甸山');
+  map.fitBounds([[-45.5,167.5],[-36.6,176.6]],{padding:[10,10]});
+})();
 </script>
 </body>
 </html>

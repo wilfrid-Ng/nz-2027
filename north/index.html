@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>紐西蘭冬季八日・只玩北島版</title>
+<meta name="claude:search" content="紐西蘭冬季八日、只玩北島的雙人自駕行程，和南北島版並排比較；含逐日行程、地圖、預算與待辦。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f7f8,#0c1a21);--paper:light-dark(#fff,#13252e);--ink:light-dark(#122a35,#e5eef1);--muted:light-dark(#566c76,#9db2bb);
+--line:light-dark(#d5e0e4,#244050);--lake:light-dark(#0f4c5c,#6fc3d6);--lake-soft:light-dark(#e1eff2,#173640);
+--sun:light-dark(#b85c00,#f2a54a);--sun-soft:light-dark(#fbeedd,#3a2812);--kid:light-dark(#6a3d9a,#c9a7f0);--kid-soft:light-dark(#efe7f8,#2b2140)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+h1,h2,h3{font-family:"Noto Serif TC","Songti TC",serif;line-height:1.25;margin:0;text-wrap:balance}
+a{color:var(--lake)}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px 64px}
+header{background:var(--lake);color:#fff;padding:36px 0 28px}
+:root:not([data-theme=light]) header{background:light-dark(#0f4c5c,#0f3440)}
+header .wrap{padding-bottom:0}
+header h1{font-size:clamp(30px,6.5vw,46px);font-weight:900}
+header p{margin:8px 0 0;color:#d8ecf1;max-width:62ch}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:22px}
+.fig{background:rgba(255,255,255,.1);border-radius:10px;padding:12px 14px}
+.fig b{display:block;font-size:26px;font-family:"Noto Serif TC",serif;line-height:1.2}
+.fig span{font-size:14px;color:#d8ecf1}
+.route{display:flex;flex-wrap:wrap;align-items:center;gap:6px 4px;margin-top:22px;font-size:14px}
+.route .n{background:#fff;color:#0f4c5c;border-radius:999px;padding:3px 11px;font-weight:700}
+.route .l{color:#d8ecf1;white-space:nowrap}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:10px 16px;scrollbar-width:none}
+nav a{flex:none;text-decoration:none;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px}
+section{margin-top:36px}
+section>h2{font-size:24px;margin-bottom:12px}
+.lead{background:var(--sun-soft);border-radius:12px;padding:14px 18px}
+.lead b{color:var(--sun)}
+.alerts{display:grid;gap:10px}
+.drive{display:grid;gap:6px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.drow{display:grid;grid-template-columns:64px 1fr 76px;gap:10px;align-items:center;font-size:14px}
+.bar{height:14px;background:var(--lake-soft);border-radius:7px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--lake);border-radius:7px}
+.drow em{font-style:normal;color:var(--muted);text-align:right}
+.day{background:var(--paper);border:1px solid var(--line);border-radius:14px;margin-top:14px;overflow:hidden;scroll-margin-top:64px}
+.dh{display:flex;gap:14px;align-items:center;padding:12px 18px;border-bottom:1px dashed var(--line)}
+.dt{text-align:center;min-width:52px;line-height:1.2}
+.dt b{display:block;font-size:20px}
+.dt span{font-size:13px;color:var(--muted)}
+.dh h3{font-size:19px}
+.dh .w{font-size:14px;color:var(--muted)}
+.db{padding:10px 18px 16px}
+.plan{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.plan li{display:grid;grid-template-columns:56px 1fr;gap:10px}
+.plan .t{font-size:14px;color:var(--lake);font-weight:700;padding-top:2px}
+.kid{margin-top:10px;background:var(--kid-soft);border-radius:8px;padding:8px 12px;font-size:15px}
+.kid b{color:var(--kid)}
+.note{font-size:14px;color:var(--muted);margin:8px 0 0}
+.tag{display:inline-block;font-size:13px;font-weight:700;border-radius:4px;padding:0 7px;margin-right:6px;background:var(--lake-soft);color:var(--lake)}
+.tag.sun{background:var(--sun-soft);color:var(--sun)}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+.box h3{font-size:18px;margin-bottom:6px}
+.scroll{overflow-x:auto;background:var(--paper);border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--muted);font-weight:500}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.sum td{font-weight:700;border-bottom:0;background:var(--lake-soft)}
+ul.plain{margin:0;padding-left:1.2em}ul.plain li{margin-bottom:5px}
+.todo{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.todo li{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.todo label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.todo input{margin-top:6px;width:18px;height:18px;accent-color:var(--lake);flex:none}
+.todo input:checked+span{color:var(--muted);text-decoration:line-through}
+footer{margin-top:44px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+@media(max-width:480px){.plan li{grid-template-columns:46px 1fr}.dh,.db{padding-left:14px;padding-right:14px}.drow{grid-template-columns:54px 1fr 64px}}
+@media(max-width:600px){table{font-size:14px}}
+</style>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<style>
+#nzmap{height:560px;border-radius:14px;border:1px solid var(--line);margin-top:12px;z-index:0}
+@media(max-width:600px){#nzmap{height:480px}}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin-top:10px;color:var(--muted)}
+.legend i{display:inline-block;width:26px;height:0;vertical-align:middle;margin-right:6px;border-top:4px solid}
+.legend .f{border-top:3px dashed #5b6b73}.legend .b{border-color:#b85c00}.legend .d{border-color:#1d8a5b}
+.pin{background:#0f4c5c;color:#fff;border:2px solid #fff;border-radius:14px;font:700 12px/1 "Noto Sans TC",sans-serif;padding:4px 7px;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.pin.s{background:#fff;color:#0f4c5c;border-color:#0f4c5c}
+.mapbtns{display:flex;gap:8px;margin-top:10px}.mapbtns button{font:600 14px "Noto Sans TC",sans-serif;padding:6px 14px;border-radius:18px;border:1px solid var(--lake);background:var(--bg,transparent);color:var(--lake);cursor:pointer}.mapbtns button.on{background:var(--lake);color:#fff}
+#compare td:first-child{white-space:nowrap;font-weight:700;color:var(--muted)}
+.leaflet-div-icon{background:none;border:0}
+.leaflet-popup-content{font:14px/1.6 "Noto Sans TC",sans-serif;margin:10px 14px}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+  <h1>紐西蘭冬季八日・只玩北島版</h1>
+  <p>2027/8/12（四）下午搭國泰出發，8/19（四）跟孩子搭同一班飛機回台灣。不換島、不搭國內線，從奧克蘭租車繞北島一圈：哈比屯、羅托魯瓦地熱、陶波湖、懷托摩螢火蟲洞，最後回奧克蘭。</p>
+  <div class="figs">
+    <div class="fig"><b>≤ 2.5 小時</b><span>每一段自己開車的時間</span></div>
+    <div class="fig"><b>約 15 萬元</b><span>兩人基本預算（不含孩子）</span></div>
+    <div class="fig"><b>6 晚</b><span>Te Aroha 1、羅托魯瓦 3、懷托摩 1、奧克蘭 1</span></div>
+  </div>
+  <div class="route" aria-label="路線">
+    <span class="n">桃園</span><span class="l">✈ 經香港</span><span class="n">奧克蘭</span><span class="l">🚗 約 1 小時 45 分</span><span class="n">Te Aroha</span><span class="l">🚗 40 分</span><span class="n">哈比屯</span><span class="l">🚗 1 小時</span><span class="n">羅托魯瓦</span><span class="l">🚗 2 小時</span><span class="n">懷托摩</span><span class="l">🚗 2.5 小時</span><span class="n">奧克蘭</span><span class="l">✈ 經香港，和孩子一起</span><span class="n">桃園</span>
+  </div>
+</div>
+</header>
+
+<nav aria-label="目錄">
+  <a href="#compare">兩版比較</a><a href="#map">地圖</a><a href="#d0812">8/12</a><a href="#d0813">8/13</a><a href="#d0814">8/14</a><a href="#d0815">8/15</a><a href="#d0816">8/16</a><a href="#d0817">8/17</a><a href="#d0818">8/18</a><a href="#d0819">8/19</a><a href="#money">預算</a><a href="#todo">待辦</a><a href="../">南北島版 →</a>
+</nav>
+
+<div class="wrap">
+
+<section id="compare">
+  <h2>兩版比較</h2>
+  <p class="lead"><b>差別就在米佛峽灣和南島雪山湖景。</b>這兩樣是紐西蘭最有名的風景，北島沒有可以替代的；北島版則多了懷托摩螢火蟲洞，少請三天假、少花約 6 萬，也不用擔心南島冬天封路或航班延誤。</p>
+  <div class="scroll"><table>
+    <thead><tr><th></th><th><a href="../">南北島版</a></th><th>只玩北島（這一版）</th></tr></thead>
+    <tbody>
+      <tr><td>出發</td><td>8/9（一）下午</td><td>8/12（四）下午</td></tr>
+      <tr><td>請假</td><td>8/9～8/20，10 個工作天</td><td>8/12～8/20，7 個工作天</td></tr>
+      <tr><td>住宿</td><td>9 晚</td><td>6 晚</td></tr>
+      <tr><td>兩人預算</td><td>約 21 萬</td><td>約 15 萬</td></tr>
+      <tr><td>國內線</td><td>3 段</td><td>不用搭</td></tr>
+      <tr><td>最長車程</td><td>2～2.5 小時（8/17）</td><td>2.5 小時（8/18）</td></tr>
+      <tr><td>代表景點</td><td>米佛峽灣、皇后鎮雪山湖景、羅托魯瓦地熱、哈比屯</td><td>羅托魯瓦地熱與毛利文化、哈比屯、懷托摩螢火蟲洞、陶波湖與胡卡瀑布</td></tr>
+      <tr><td>看不到</td><td>懷托摩螢火蟲洞</td><td>米佛峽灣、南島雪山湖景</td></tr>
+      <tr><td>天氣風險</td><td>米佛可能封路（有排備用日）、皇后鎮航班可能延誤</td><td>低，北島冬天多半是下雨</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">兩版回程都跟孩子同一班（8/19 CX198＋CX408），8/20 凌晨 00:35 到桃園。</p>
+</section>
+
+<section id="map">
+  <h2>整趟怎麼走</h2>
+  <p>從奧克蘭機場取車，往南繞一圈再回到奧克蘭機場還車。點標記可以看是哪幾天；兩指可以放大。</p>
+  <div id="nzmap" role="img" aria-label="北島行程路線地圖"></div>
+  <div class="legend"><span><i class="d"></i>自己開車</span><span><i class="b"></i>8/16 陶波一日來回</span></div>
+  <p class="note">線條只是示意方向，實際道路會彎一些；車程以逐日行程寫的為準。</p>
+</section>
+
+<section id="why">
+  <h2>每天開多久</h2>
+  <div class="drive" aria-label="每天自己開車時數">
+    <div class="drow"><span>8/13</span><div class="bar"><i style="width:70%"></i></div><em>約 1 小時 45 分</em></div>
+    <div class="drow"><span>8/14</span><div class="bar"><i style="width:60%"></i></div><em>40 分＋1 小時</em></div>
+    <div class="drow"><span>8/15</span><div class="bar"><i style="width:10%"></i></div><em>市區短程</em></div>
+    <div class="drow"><span>8/16</span><div class="bar"><i style="width:85%"></i></div><em>來回約 2.5 小時</em></div>
+    <div class="drow"><span>8/17</span><div class="bar"><i style="width:80%"></i></div><em>約 2 小時</em></div>
+    <div class="drow"><span>8/18</span><div class="bar"><i style="width:100%"></i></div><em>約 2.5 小時</em></div>
+    <div class="drow"><span>8/19</span><div class="bar"><i style="width:10%"></i></div><em>去機場</em></div>
+  </div>
+  <p class="note">8/13 剛下長途夜班機，開 1 小時 45 分會有點累；不想第一天就開車，也可以先住奧克蘭機場附近一晚，隔天再出發，但 Te Aroha 那一晚就要拿掉。</p>
+</section>
+
+<section id="days">
+  <h2>每日行程</h2>
+  <p class="note">CX113、CX198、CX408 的時刻照孩子團體機票上的 2027 年班表；CX421 8/12 的時刻訂票時再確認。紫色框是孩子遊學團那天在做什麼。</p>
+
+  <article class="day" id="d0812">
+    <div class="dh"><div class="dt"><b>8/12</b><span>週四</span></div><div><h3>出發</h3><div class="w">桃園 → 香港 → 奧克蘭</div></div></div>
+    <div class="db"><ul class="plan">
+      <li><span class="t">16:35</span><div>國泰 CX421 從桃園起飛，18:40 到香港。</div></li>
+      <li><span class="t">21:10</span><div>香港轉國泰 CX113 飛奧克蘭（約 10.5 小時，夜間航班，在飛機上睡）。兩段開同一張票，行李直掛奧克蘭。</div></li>
+    </ul>
+    <div class="kid"><b>孩子：</b>在 Te Aroha，寄宿和上課的最後一週。</div></div>
+  </article>
+
+  <article class="day" id="d0813">
+    <div class="dh"><div class="dt"><b>8/13</b><span>週五</span></div><div><h3>抵達，開到 Te Aroha 泡溫泉</h3><div class="w">奧克蘭機場 → Te Aroha，約 1 小時 45 分</div></div></div>
+    <div class="db"><ul class="plan">
+      <li><span class="t">11:50</span><div>到奧克蘭，入境後在機場取車，一直用到 8/19 在同一個機場還車。入境、申報食物、取車大概要 1.5 小時，先在機場吃午餐，休息夠了再上路；累了就在 Pōkeno 或 Huntly 停下來休息，天黑（約 17:40）前到得了。</div></li>
+      <li><span class="t">下午</span><div>開到 Te Aroha，就是孩子遊學的小鎮。山腳下有百年溫泉公園，可以泡私人礦泉池（Te Aroha Mineral Spas），還有號稱全世界唯一的熱蘇打水間歇泉（Mokena Geyser），約 40 分鐘噴一次。</div></li>
+      <li><span class="t">晚上</span><div>住 Te Aroha，早點睡，調時差。</div></li>
+    </ul>
+    <div class="kid"><b>孩子：</b>在 Te Aroha College 上最後一天課，有結業典禮。爸媽傍晚才會到同一個小鎮，典禮若在傍晚或晚上才趕得上，可以問吳迪。</div></div>
+  </article>
+
+  <article class="day" id="d0814">
+    <div class="dh"><div class="dt"><b>8/14</b><span>週六</span></div><div><h3>哈比屯，到羅托魯瓦</h3><div class="w">Te Aroha → 哈比屯約 40 分鐘 → 羅托魯瓦約 1 小時</div></div></div>
+    <div class="db"><ul class="plan">
+      <li><span class="t">上午</span><div>哈比屯電影場景導覽，約 2.5 小時，有華語團，要事先上官網訂時段。</div></li>
+      <li><span class="t">中午</span><div>在 Matamata 小鎮吃午餐；自己帶的便當最保險。</div></li>
+      <li><span class="t">下午</span><div>開到羅托魯瓦，入住有廚房的住處，住 3 晚。</div></li>
+      <li><span class="t">晚上</span><div>Polynesian Spa 泡湖邊溫泉。</div></li>
+    </ul>
+    <div class="kid"><b>孩子：</b>週末，和寄宿家庭一起過。</div></div>
+  </article>
+
+  <article class="day" id="d0815">
+    <div class="dh"><div class="dt"><b>8/15</b><span>週日</span></div><div><h3>羅托魯瓦地熱和毛利文化</h3><div class="w">市區，開車都在 15 分鐘內</div></div></div>
+    <div class="db"><ul class="plan">
+      <li><span class="t">上午</span><div>Te Puia 地熱谷：間歇泉、泥漿池、毛利文化導覽（約 90 分鐘）。</div></li>
+      <li><span class="t">下午</span><div>紅木林步道，市府花園、湖邊散步。</div></li>
+      <li><span class="t">晚上</span><div>紅木林夜間步道（Redwoods Nightlights），樹間吊橋點燈。</div></li>
+    </ul>
+    <div class="kid"><b>孩子：</b>離開寄宿家庭，跟團到羅托魯瓦：愛歌頓農場秀、市府花園、羅托魯瓦湖。</div></div>
+  </article>
+
+  <article class="day" id="d0816">
+    <div class="dh"><div class="dt"><b>8/16</b><span>週一</span></div><div><h3>懷奧塔普彩色地熱，陶波湖</h3><div class="w">一日來回，每段 30 分鐘到 1 小時</div></div></div>
+    <div class="db"><ul class="plan">
+      <li><span class="t">10:15</span><div>懷奧塔普（Wai-O-Tapu）諾克斯夫人間歇泉每天這個時間噴發，之後走園區看香檳池、調色盤般的彩色地熱。離羅托魯瓦約 30 分鐘，<b>9:45 前要到</b>；間歇泉和主園區不在同一處，先開到間歇泉，看完再回主園區。</div></li>
+      <li><span class="t">中午</span><div>往南約 45 分鐘到胡卡瀑布（Huka Falls），藍綠色急流，免費。</div></li>
+      <li><span class="t">下午</span><div>陶波湖邊散步、吃午餐，天氣好看得到遠方的雪山。傍晚開回羅托魯瓦，約 1 小時。</div></li>
+    </ul>
+    <div class="kid"><b>孩子：</b>紅木林、纜車、斜坡滑車。</div></div>
+  </article>
+
+  <article class="day" id="d0817">
+    <div class="dh"><div class="dt"><b>8/17</b><span>週二</span></div><div><h3>懷托摩螢火蟲洞</h3><div class="w">羅托魯瓦 → 懷托摩，約 2 小時</div></div></div>
+    <div class="db"><ul class="plan">
+      <li><span class="t">上午</span><div>退房前去 Skyline 纜車上山，玩斜坡滑車（Luge）。</div></li>
+      <li><span class="t">中午</span><div>開到懷托摩，約 2 小時。</div></li>
+      <li><span class="t">下午</span><div>懷托摩螢火蟲洞：先走洞穴，最後一段搭小船在黑暗中看滿天藍綠色的螢火蟲，約 45 分鐘。冬季末場可能只到 15:00，訂票時確認，訂 15:00 前的場次就把纜車排短一點。</div></li>
+      <li><span class="t">晚上</span><div>住懷托摩或附近的 Otorohanga，鄉間民宿。</div></li>
+    </ul>
+    <div class="kid"><b>孩子：</b>去哈比屯，晚上住奧克蘭飯店。</div></div>
+  </article>
+
+  <article class="day" id="d0818">
+    <div class="dh"><div class="dt"><b>8/18</b><span>週三</span></div><div><h3>回奧克蘭</h3><div class="w">懷托摩 → 奧克蘭，約 2.5 小時</div></div></div>
+    <div class="db"><ul class="plan">
+      <li><span class="t">上午</span><div>往北開，約 1 小時到漢米爾頓，逛漢米爾頓花園，順便休息（主題花園外國遊客每人約 NZ$20，外圍公園免費）。</div></li>
+      <li><span class="t">下午</span><div>再開約 1.5 小時到奧克蘭，住市區有停車位的飯店。傍晚上伊甸山看市區夜景，或逛高架橋港。</div></li>
+      <li><span class="t">選項</span><div>開車約 30 分鐘到佛光山的 Water Drop 素食咖啡館（16 Stancombe Rd, Flat Bush，09 274 4880），只開白天，有沒有用五辛要先打電話問；可以從漢米爾頓北上時順路去吃午餐。</div></li>
+    </ul>
+    <div class="kid"><b>孩子：</b>北角山（Devonport）、老街、市區購物。</div></div>
+  </article>
+
+  <article class="day" id="d0819">
+    <div class="dh"><div class="dt"><b>8/19</b><span>週四</span></div><div><h3>和孩子一起回家</h3><div class="w">奧克蘭 → 香港 → 桃園</div></div></div>
+    <div class="db"><ul class="plan">
+      <li><span class="t">上午</span><div>退房，開到奧克蘭機場還車，約 10:30 前到機場報到。<b>蜂蜜、果醬、酒、保養品一律放託運行李</b>：在香港轉機要再過安檢，超過 100 ml 的液體可能被沒收。</div></li>
+      <li><span class="t">13:25</span><div>國泰 CX198 起飛，21:05 到香港。</div></li>
+      <li><span class="t">22:50</span><div>轉國泰 CX408，<b>8/20（五）凌晨 00:35</b> 到桃園。香港只有 1 小時 45 分可以轉，又是當晚最後一班，萬一誤點航空公司會改排，但可能要在香港過夜。到桃園是半夜，先叫好車。</div></li>
+    </ul>
+    <div class="kid"><b>孩子：</b>同一班飛機回台灣（團體機票已確認 CX198＋CX408）。</div></div>
+  </article>
+</section>
+
+<section id="money">
+  <h2>預算</h2>
+  <p>兩人基本預算約 <b>15 萬元</b>，住好一點的話約 18 萬。以 1 紐幣約 18.5 台幣估算，不含孩子的遊學費；旅平險、換匯手續費另計。</p>
+  <div class="scroll"><table>
+    <thead><tr><th>項目</th><th>怎麼算</th><th>兩人約</th></tr></thead>
+    <tbody>
+      <tr><td>國際機票</td><td>國泰經香港來回，官網顯示約 25,600～42,000，8 月旺季抓每人 38,000</td><td class="n">76,000</td></tr>
+      <tr><td>入境電子簽＋觀光稅</td><td>NZeTA（App 申請 NZ$17）＋IVL NZ$100，每人 NZ$117</td><td class="n">4,300</td></tr>
+      <tr><td>住宿 6 晚</td><td>Te Aroha NZ$160、羅托魯瓦 3 晚 × 150、懷托摩 180、奧克蘭 200</td><td class="n">18,300</td></tr>
+      <tr><td>租車</td><td>奧克蘭機場借還 6 天，含保險抓每天 NZ$60，全程約 800 公里油錢 NZ$200</td><td class="n">10,400</td></tr>
+      <tr><td>哈比屯</td><td>導覽門票每人 NZ$130</td><td class="n">4,800</td></tr>
+      <tr><td>懷托摩螢火蟲洞</td><td>每人抓 NZ$80</td><td class="n">3,000</td></tr>
+      <tr><td>其他門票</td><td>Te Puia 105、Polynesian 湖邊溫泉 80、Skyline＋斜坡滑車 66、懷奧塔普 45、夜間紅木林 45、Te Aroha 礦泉池 30、漢米爾頓花園 20，每人約 NZ$391</td><td class="n">14,500</td></tr>
+      <tr><td>吃飯</td><td>早晚自己煮，出門日在外面吃，兩人每天抓 NZ$120，7 天</td><td class="n">15,500</td></tr>
+      <tr><td>雜支</td><td>停車費、零食，抓 NZ$150</td><td class="n">2,800</td></tr>
+      <tr class="sum"><td>合計</td><td></td><td class="n">約 15 萬</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">票價多半是 2025～2026 年的公開價格，2027 年可能再漲一點。</p>
+</section>
+
+<section id="todo">
+  <h2>出發前待辦</h2>
+  <p class="note">勾選會記在這支手機或這台電腦上。</p>
+  <ul class="todo">
+    <li><label><input type="checkbox" id="t1"><span><b>訂國際機票</b>：國泰同一張票：去程 8/12 CX421＋CX113，回程 8/19 CX198＋CX408（跟孩子同班，自己訂，不用透過團體）。</span></label></li>
+    <li><label><input type="checkbox" id="t2"><span><b>租車</b>：8/13 奧克蘭機場借、8/19 同一個機場還，6 天。</span></label></li>
+    <li><label><input type="checkbox" id="t3"><span><b>訂住宿</b>：Te Aroha 1 晚、羅托魯瓦 3 晚、懷托摩 1 晚、奧克蘭 1 晚（有停車位），都選有廚房的。</span></label></li>
+    <li><label><input type="checkbox" id="t4"><span><b>訂哈比屯</b>：8/14 上午時段，可選華語導覽。</span></label></li>
+    <li><label><input type="checkbox" id="t5"><span><b>訂懷托摩螢火蟲洞</b>：8/17 下午時段。</span></label></li>
+    <li><label><input type="checkbox" id="t6"><span><b>駕照</b>：台灣駕照正本＋國際駕照，再準備一份紐西蘭官方認可的英文翻譯；訂車時先問租車公司接受哪一種。</span></label></li>
+    <li><label><input type="checkbox" id="t7"><span><b>NZeTA</b>：出發前至少 3 天用官方 App 申請，每人 NZ$117（含觀光稅）。</span></label></li>
+    <li><label><input type="checkbox" id="t8"><span><b>問吳迪</b>：8/13 結業典禮幾點、家長能不能去看；8/19 在奧克蘭機場的集合時間和地點。</span></label></li>
+    <li><label><input type="checkbox" id="t9"><span><b>保險與禦寒</b>：旅平險；防水外套、保暖衣物（北島白天約 13～15°C，清晨會到 5°C 以下，常下雨）。</span></label></li>
+  </ul>
+</section>
+
+<section id="info">
+  <h2>出發前要知道</h2>
+  <div class="alerts">
+    <div class="box"><h3>天氣</h3>北島 8 月白天約 13～15°C，清晨會到 5°C 以下，常下雨；日落約 17:40，白天短，盡量天黑前開到住處。</div>
+    <div class="box"><h3>開車</h3>靠左行駛、右駕，路口先讓右邊來車。冬天清晨偶爾結霜，早上出門開慢一點；鄉間路窄、彎多，不趕時間。</div>
+    <div class="box"><h3>吃素不吃五辛</h3>羅托魯瓦和小鎮查不到確定不用五辛的餐廳，所以每一站都住有廚房的地方。超市的醬料、湯塊、餅乾常有洋蔥粉、蒜粉（onion／garlic powder），買之前看成分表。</div>
+    <div class="box"><h3>入境一定要申報食物</h3>從台灣帶的素料、醬料、泡麵、乾貨，<b>全部在入境卡勾選申報</b>。申報了最多被沒收，沒申報被查到當場罰 NZ$400，就算不是故意的也一樣。</div>
+    <div class="box"><h3>回程在香港轉機</h3>香港轉機要再過一次安檢，蜂蜜、果醬、酒、保養品超過 100 ml 可能被沒收，一律放託運行李。</div>
+  </div>
+</section>
+
+<footer>旅行小隊整理 · 2026-12-13 · CX113／CX198／CX408 時刻照孩子的 2027 團體機票，票價、營業時間與路況以出發前官網為準 · <a href="../">回南北島版</a></footer>
+</div>
+
+<script>
+{
+  document.querySelectorAll('.todo input').forEach(function(cb){
+    try{cb.checked=localStorage.getItem('nz27n-'+cb.id)==='1'}catch(e){}
+    cb.addEventListener('change',function(){try{localStorage.setItem('nz27n-'+cb.id,cb.checked?'1':'0')}catch(e){}});
+  });
+}
+</script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script>
+(function(){
+  if(!window.L) return;
+  var P={akl:[-37.008,174.792],ter:[-37.543,175.708],hob:[-37.872,175.683],rot:[-38.137,176.251],wot:[-38.357,176.367],huk:[-38.648,176.089],tau:[-38.686,176.070],wai:[-38.261,175.104],ham:[-37.787,175.279],akc:[-36.848,174.763]};
+  var map=L.map('nzmap',{scrollWheelZoom:false});
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:17,attribution:'&copy; OpenStreetMap'}).addTo(map);
+  function line(pts,color,w,tip){var l=L.polyline(pts.map(function(k){return P[k]}),{color:color,weight:w||4,opacity:.9}).addTo(map);if(tip)l.bindTooltip(tip,{sticky:true});}
+  line(['akl','ter'],'#1d8a5b',4,'8/13 約 1 小時 45 分');
+  line(['ter','hob'],'#1d8a5b',4,'8/14 約 40 分鐘');
+  line(['hob','rot'],'#1d8a5b',4,'8/14 約 1 小時');
+  line(['rot','wot','huk','tau'],'#b85c00',4,'8/16 陶波一日來回');
+  line(['rot','wai'],'#1d8a5b',4,'8/17 約 2 小時');
+  line(['wai','ham','akc'],'#1d8a5b',4,'8/18 約 2.5 小時');
+  line(['akc','akl'],'#1d8a5b',4,'8/19 開去機場還車');
+  function pin(k,txt,pop,small,left){
+    L.circleMarker(P[k],{radius:4,color:'#fff',weight:2,fillColor:'#0f4c5c',fillOpacity:1}).addTo(map);
+    L.marker(P[k],{icon:L.divIcon({className:'',html:'<span class="pin'+(small?' s':'')+'" style="display:inline-block;transform:translate('+(left?'-100%':'0')+',-50%)">'+txt+'</span>',iconSize:[0,0],iconAnchor:[0,0]})}).addTo(map).bindPopup(pop);
+  }
+  pin('akl','奧克蘭機場','<b>奧克蘭機場</b><br>8/13 到達取車<br>8/19 還車，跟孩子一起回台灣',true,true);
+  pin('akc','④ 奧克蘭 1 晚','<b>奧克蘭市區</b>（8/18）<br>伊甸山夜景、高架橋港',false,true);
+  pin('ter','① Te Aroha 1 晚','<b>Te Aroha</b>（8/13）<br>孩子遊學的小鎮；溫泉公園');
+  pin('hob','哈比屯','<b>哈比屯</b><br>8/14 上午導覽 2.5 小時',true,true);
+  pin('rot','② 羅托魯瓦 3 晚','<b>羅托魯瓦</b>（8/14～8/16）<br>地熱、毛利文化、紅木林、溫泉');
+  pin('wot','懷奧塔普','<b>懷奧塔普</b><br>8/16 10:15 間歇泉、彩色地熱',true);
+  pin('tau','陶波湖、胡卡瀑布','<b>陶波</b><br>8/16 湖邊、胡卡瀑布',true);
+  pin('wai','③ 懷托摩 1 晚','<b>懷托摩</b>（8/17）<br>螢火蟲洞',false,true);
+  pin('ham','漢米爾頓','<b>漢米爾頓</b><br>8/18 花園、休息',true,true);
+  map.fitBounds([[-38.8,174.6],[-36.75,176.5]],{padding:[16,16]});
+})();
+</script>
+</body>
+</html>
